@@ -1,0 +1,16 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wesley and Crislen//Save the Date//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wesley-crislen-2027-02-22@savethedate
+DTSTAMP:20261130T150000Z
+DTSTART:20270222T233000Z
+DTEND:20270223T030000Z
+SUMMARY:Wesley & Crislen's Wedding
+LOCATION:Sandy Beach Park\, Honolulu\, HI 96825
+DESCRIPTION:Ceremony at 1:30 PM Hawaii time at Sandy Beach Park. Receptio
+ n at 3:00 PM at Restaurant 604\, 57 Arizona Memorial Dr\, Honolulu.
+END:VEVENT
+END:VCALENDAR

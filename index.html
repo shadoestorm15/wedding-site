@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wesley and Crislen Save the Date</title>
+<meta name="description" content="Save the date: Wesley and Crislen are getting married on February 22, 2027 at Sandy Beach, Oahu, Hawaii.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F8C9A4">
+<meta property="og:title" content="Save the Date: Wesley &amp; Crislen">
+<meta property="og:description" content="February 22, 2027 · Sandy Beach, Oahu, Hawaii">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wesley-crislen-two.vercel.app/">
+<!-- After publishing, replace YOUR-SITE.vercel.app with your real web address -->
+<meta property="og:image" content="https://wesley-crislen-two.vercel.app/photos/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Jost:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout idea: sunset-lit hero with arch photo, palm line art in the corners, then a calm sand-colored page of cards and a swipeable story. */
+:root{
+  --peach:#F8C9A4;
+  --blush:#FCE6D6;
+  --sand:#FFF8EF;
+  --coral-deep:#B04A3C;
+  --palm:#2D5B4E;
+  --palm-dark:#1E3F36;
+  --teal:#1F6A72;
+  --gold:#B8903A;
+  --ink:#22302C;
+  --ink-soft:#4A5A55;
+  --display:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --body:'Jost', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--sand);
+  color:var(--ink);
+  font-family:var(--body);
+  font-size:1.0625rem;
+  line-height:1.6;
+  font-variant-numeric:lining-nums;
+}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:720px;margin:0 auto;padding:0 20px}
+
+/* Hero */
+.hero{
+  position:relative;
+  overflow:hidden;
+  text-align:center;
+  padding:44px 0 170px;border-bottom-left-radius:50% 30px;border-bottom-right-radius:50% 30px;
+  background:
+    radial-gradient(120% 70% at 50% 100%, #F5A98C 0%, rgba(245,169,140,0) 70%),
+    linear-gradient(180deg, var(--peach) 0%, var(--blush) 100%);
+  background-color:var(--peach);
+}
+.hero .wrap{position:relative;z-index:1}
+.eyebrow{font-size:.8125rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--palm)}
+.names{font-size:clamp(3rem,13vw,5.75rem);line-height:1;margin:14px 0 6px}
+.names .amp{display:block;font-style:italic;font-weight:400;font-size:.5em;color:var(--coral-deep);line-height:1.1}
+.date{font-family:var(--display);font-size:clamp(1.35rem,5vw,1.9rem);font-weight:500;margin-top:10px}
+.place{color:var(--ink-soft);margin-top:2px}
+
+/* Arch photo frames */
+.arch{
+  position:relative;
+  overflow:hidden;
+  aspect-ratio:3/4;
+  border-radius:999px 999px 20px 20px;
+  background:linear-gradient(160deg,#F3D3BB 0%,#CFE3DB 100%);
+  box-shadow:0 0 0 6px rgba(255,255,255,.85), 0 14px 30px rgba(45,91,78,.18);
+}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.arch .ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:.9rem;color:var(--palm);letter-spacing:.04em}
+.arch.has-photo .ph{display:none}
+.hero-photo{width:min(66vw,320px);margin:0 auto}
+.lead{position:relative;z-index:2;margin-top:-140px}
+.hero.has-backdrop{background-size:cover;background-position:74% 55%;color:#fff}
+.hero.has-backdrop::before{content:'';position:absolute;inset:0;z-index:0;background:linear-gradient(180deg,rgba(25,12,28,.58) 0%,rgba(25,12,28,.3) 55%,rgba(25,12,28,.4) 100%)}
+.hero.has-backdrop .eyebrow{color:#FFE3C9}
+.hero.has-backdrop .names{color:#fff;text-shadow:0 2px 20px rgba(20,8,20,.45)}
+.hero.has-backdrop .names .amp{color:#FFC9A8}
+.hero.has-backdrop .date{color:#fff;text-shadow:0 1px 12px rgba(20,8,20,.45)}
+.hero.has-backdrop .place{color:#FFE9D6;text-shadow:0 1px 10px rgba(20,8,20,.45)}
+
+/* Countdown */
+.count{padding:34px 0 8px;text-align:center}
+.count h2{font-size:1.5rem;font-style:italic;font-weight:400;color:var(--palm);margin-bottom:14px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:420px;margin:0 auto}
+.tile{background:#fff;border:1px solid #EBD9C6;border-radius:16px;padding:12px 4px}
+.tile b{display:block;font-family:var(--display);font-size:2.2rem;font-weight:600;line-height:1.1;font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
+.tile span{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.count .done{font-family:var(--display);font-size:1.6rem;color:var(--coral-deep)}
+
+/* Message */
+.message{padding:44px 0 12px;text-align:center}
+.message h2{font-size:2rem;margin-bottom:14px}
+.message p{max-width:34em;margin:0 auto}
+.sign{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--coral-deep);margin-top:16px !important}
+.rule{width:64px;height:2px;background:var(--gold);border:0;margin:0 auto 18px;opacity:.7}
+
+/* Schedule */
+.schedule{padding:40px 0 8px}
+.schedule h2{text-align:center;font-size:2rem;margin-bottom:18px}
+.cards{display:grid;gap:16px}
+.card{background:#fff;border:1px solid #EBD9C6;border-radius:20px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
+.card .when{font-family:var(--display);font-size:2.9rem;font-weight:600;color:var(--coral-deep);line-height:1.05;font-variant-numeric:lining-nums tabular-nums}
+.card .what{font-size:.8125rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--palm)}
+.card .venue{font-family:var(--display);font-size:1.5rem;font-weight:600;margin-top:6px}
+.card address{font-style:normal;color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 20px;border-radius:999px;font-weight:500;text-decoration:none;border:2px solid var(--coral-deep);color:var(--coral-deep);background:transparent;font-size:1rem}
+.btn:hover{background:var(--coral-deep);color:#fff}
+.btn.solid{background:var(--coral-deep);color:#fff}
+.btn.solid:hover{background:#963C30;border-color:#963C30}
+.card .btn{margin-top:12px;align-self:flex-start}
+.tz{text-align:center;color:var(--ink-soft);font-size:.9rem;margin-top:14px}
+
+/* Good to know */
+.know{padding:40px 0 8px}
+.know h2{text-align:center;font-size:2rem;margin-bottom:18px}
+.notes{display:grid;gap:12px;margin:0}
+.note{background:#fff;border:1px solid #EBD9C6;border-radius:16px;padding:16px 20px}
+.note dt{font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--palm)}
+.note dd{margin:4px 0 0}
+@media (min-width:640px){.notes{grid-template-columns:1fr 1fr}}
+
+/* Calendar */
+.cal{padding:36px 0 8px;text-align:center}
+.cal h2{font-size:1.6rem;margin-bottom:12px}
+.cal p{max-width:460px;margin:0 auto 16px}
+.cal .row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* Story */
+.story{padding:52px 0 20px}
+.story h2{text-align:center;font-size:2.2rem}
+.story .sub{text-align:center;color:var(--ink-soft);margin:6px auto 22px;max-width:30em;padding:0 20px}
+.rail{position:relative}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px max(20px,calc(50% - 360px + 20px)) 22px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 min(70%,270px);scroll-snap-align:center;min-width:0}
+.slide .arch{border-radius:999px 999px 18px 18px;aspect-ratio:4/5}
+.slide{margin:0}
+.nav{display:flex;justify-content:center;gap:12px;margin-top:2px}
+.nav button{width:48px;height:48px;border-radius:50%;border:2px solid var(--palm);background:transparent;color:var(--palm);font-size:1.3rem;cursor:pointer;line-height:1}
+.nav button:hover{background:var(--palm);color:#fff}
+
+/* Footer */
+footer{margin-top:44px;padding:40px 0 56px;text-align:center;background:linear-gradient(180deg,var(--sand) 0%,var(--blush) 100%)}
+footer .big{font-family:var(--display);font-size:1.7rem;font-style:italic;color:var(--palm)}
+footer p{margin-top:8px;color:var(--ink-soft)}
+
+@media (min-width:640px){
+  .cards{grid-template-columns:1fr 1fr}
+  .tile b{font-size:2.4rem}
+}
+@media (prefers-reduced-motion:no-preference){
+  .btn{transition:background .2s,color .2s}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Save the date</p>
+    <h1 class="names">Wesley <span class="amp">&amp;</span> Crislen</h1>
+    <p class="date">Monday, February 22, 2027</p>
+    <p class="place">Sandy Beach · Oahu, Hawaii</p>
+  </div>
+</header>
+<div class="wrap lead">
+  <div class="arch hero-photo" data-photo="hero.jpg" data-alt="Wesley and Crislen kneeling with their dog in a park with autumn leaves">
+    <span class="ph">Your favorite photo of the two of you goes here</span>
+  </div>
+</div>
+
+<main>
+  <section class="count" aria-labelledby="count-h">
+    <div class="wrap">
+      <h2 id="count-h">Counting down to our day</h2>
+      <div class="timer" id="timer" role="timer">
+        <div class="tile"><b id="d">--</b><span>Days</span></div>
+        <div class="tile"><b id="h">--</b><span>Hours</span></div>
+        <div class="tile"><b id="m">--</b><span>Min</span></div>
+        <div class="tile"><b id="s">--</b><span>Sec</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="message" aria-labelledby="msg-h">
+    <div class="wrap">
+      <hr class="rule">
+      <h2 id="msg-h">We're getting married</h2>
+      <p>We would love for you to celebrate with us. Join us for a ceremony on the sand at Sandy Beach, followed by a reception at Restaurant 604. Having you there means the world to us, and we can't wait to share the day with our family and friends.</p>
+      <p class="sign">Wesley &amp; Crislen, soon to be the Korpis</p>
+    </div>
+  </section>
+
+  <section class="schedule" aria-labelledby="sched-h">
+    <div class="wrap">
+      <h2 id="sched-h">The day</h2>
+      <div class="cards">
+        <article class="card">
+          <p class="when">1:30 PM</p>
+          <p class="what">Ceremony</p>
+          <h3 class="venue">Sandy Beach Park</h3>
+          <address>Kalanianaole Hwy<br>Honolulu, HI 96825</address>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sandy+Beach+Park+Honolulu+HI+96825" target="_blank" rel="noopener">Open in Maps</a>
+        </article>
+        <article class="card">
+          <p class="when">3:00 PM</p>
+          <p class="what">Reception</p>
+          <h3 class="venue">Restaurant 604</h3>
+          <address>57 Arizona Memorial Dr, Slip 108<br>Honolulu, HI 96818</address>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Restaurant+604+57+Arizona+Memorial+Dr+Honolulu+HI+96818" target="_blank" rel="noopener">Open in Maps</a>
+        </article>
+      </div>
+      <p class="tz">All times are Hawaii Standard Time (HST).</p>
+    </div>
+  </section>
+
+  <section class="know" aria-labelledby="know-h">
+    <div class="wrap">
+      <h2 id="know-h">Good to know</h2>
+      <dl class="notes">
+        <div class="note"><dt>RSVP</dt><dd>Please text Wes or Crislen the number of people so we can get a final head count.</dd></div>
+        <div class="note"><dt>Attire</dt><dd>Beach casual. Aloha attire welcome.</dd></div>
+        <div class="note"><dt>Arrival</dt><dd>Please arrive early. The ceremony starts right at 1:30 PM.</dd></div>
+        <div class="note"><dt>Weather</dt><dd>If there's a light rain, we'll still be getting married on the beach.</dd></div>
+        <div class="note"><dt>Food &amp; drinks</dt><dd>We're providing a buffet-style meal and 2 drinks per person.</dd></div>
+        <div class="note"><dt>Gifts</dt><dd>No gifts expected. Your presence is the gift.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="cal" aria-labelledby="cal-h">
+    <div class="wrap">
+      <h2 id="cal-h">Save it to your calendar</h2>
+      <div class="row">
+        <a class="btn solid" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Wesley+%26+Crislen%27s+Wedding&amp;dates=20270222T233000Z/20270223T030000Z&amp;location=Sandy+Beach+Park%2C+Honolulu%2C+HI+96825&amp;details=Ceremony+1%3A30+PM+HST+at+Sandy+Beach+Park.+Reception+3%3A00+PM+at+Restaurant+604." target="_blank" rel="noopener">Google Calendar</a>
+        <a class="btn" href="save-the-date.ics" download="Wesley-and-Crislen-Wedding.ics">Apple / Outlook</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" aria-labelledby="story-h">
+    <h2 id="story-h">Our story</h2>
+    <p class="sub">A few moments from the two of us. Swipe to see more.</p>
+    <div class="rail">
+      <div class="track" id="track" tabindex="0" role="group" aria-label="Photo gallery, scroll sideways">
+        <figure class="slide"><div class="arch" data-photo="story-1.jpg" data-alt="Wesley and Crislen standing together in front of a brick wall"><span class="ph">Photo 1</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-2.jpg" data-alt="Wesley and Crislen at their college graduation, wearing gowns and holding inflatable flamingo and duck rings"><span class="ph">Photo 2</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-3.jpg" data-alt="Wesley and Crislen on their first hike with their dog Willow"><span class="ph">Photo 3</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-4.jpg" data-alt="Wesley and Crislen with friends at a sporting event"><span class="ph">Photo 4</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-5.jpg" data-alt="Wesley and Crislen standing under a leafy hedge arch at the Japanese garden in Spokane"><span class="ph">Photo 5</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-6.jpg" data-alt="Wesley and Crislen in front of giant holiday Coca-Cola bottles"><span class="ph">Photo 6</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-7.jpg" data-alt="Wesley and Crislen in snow gear on their first time snowboarding"><span class="ph">Photo 7</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-8.jpg" data-alt="Wesley and Crislen walking hand in hand toward the water on a Hawaii beach"><span class="ph">Photo 8</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-9.jpg" data-alt="Wesley down on one knee proposing to Crislen on a wooden bridge, with their dog beside them"><span class="ph">Photo 9</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-10.jpg" data-alt="Crislen sitting on Wesley's shoulders as they stand in the ocean waves in Canada"><span class="ph">Photo 10</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-13.jpg" data-alt="Wesley, Crislen and their dog Willow cuddled up together in bed"><span class="ph">Photo 13</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-11.jpg" data-alt="Wesley and Crislen smiling in front of Comerica Park, home of the Detroit Tigers"><span class="ph">Photo 11</span></div></figure>
+        <figure class="slide"><div class="arch" data-photo="story-12.jpg" data-alt="Wesley and Crislen taking a selfie on a pickleball court"><span class="ph">Photo 12</span></div></figure>
+      </div>
+      <div class="nav">
+        <button type="button" id="prev" aria-label="Previous photo">&#8592;</button>
+        <button type="button" id="next" aria-label="Next photo">&#8594;</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">We can't wait to celebrate with you!</p>
+    <p>Mahalo, and see you in Hawaii.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Backdrop: if photos/backdrop.jpg exists it becomes the hero background */
+  var hero=document.querySelector('.hero');
+  var bg=new Image();
+  bg.onload=function(){ hero.style.backgroundImage='url("photos/backdrop.jpg")'; hero.classList.add('has-backdrop'); };
+  bg.src='photos/backdrop.jpg';
+
+  /* Photos: if photos/<name> exists it replaces the placeholder.
+     Once at least one gallery photo exists, unused gallery slots are hidden. */
+  var pending=0, storyLoaded=0, misses=[];
+  function settle(){
+    pending--;
+    if(pending===0 && storyLoaded>0){ misses.forEach(function(sl){ sl.hidden=true; }); }
+  }
+  document.querySelectorAll('[data-photo]').forEach(function(box){
+    var slide=box.closest('.slide');
+    var img=new Image();
+    pending++;
+    img.alt=box.getAttribute('data-alt')||'';
+    img.decoding='async';
+    img.onload=function(){ box.classList.add('has-photo'); box.appendChild(img); if(slide) storyLoaded++; settle(); };
+    img.onerror=function(){ if(slide) misses.push(slide); settle(); };
+    img.src='photos/'+box.getAttribute('data-photo');
+  });
+
+  /* Countdown to 1:30 PM Hawaii time (UTC-10, no daylight saving) */
+  var target=new Date('2027-02-22T13:30:00-10:00').getTime();
+  var timer=document.getElementById('timer');
+  function pad(n){ return n<10 ? '0'+n : ''+n; }
+  function tick(){
+    var diff=target-Date.now();
+    if(diff<=0){
+      timer.innerHTML='<p class="done">Today is the day!</p>';
+      timer.style.display='block';
+      return false;
+    }
+    var s=Math.floor(diff/1000);
+    document.getElementById('d').textContent=Math.floor(s/86400);
+    document.getElementById('h').textContent=pad(Math.floor(s%86400/3600));
+    document.getElementById('m').textContent=pad(Math.floor(s%3600/60));
+    document.getElementById('s').textContent=pad(s%60);
+    return true;
+  }
+  if(tick()){ var iv=setInterval(function(){ if(!tick()) clearInterval(iv); },1000); }
+
+  /* Story carousel */
+  var track=document.getElementById('track');
+  var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(dir){
+    var slide=track.querySelector('.slide');
+    var step=slide.getBoundingClientRect().width+18;
+    track.scrollBy({left:dir*step,behavior:calm?'auto':'smooth'});
+  }
+  document.getElementById('prev').addEventListener('click',function(){ go(-1); });
+  document.getElementById('next').addEventListener('click',function(){ go(1); });
+  track.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){ e.preventDefault(); go(1); }
+    if(e.key==='ArrowLeft'){ e.preventDefault(); go(-1); }
+  });
+})();
+</script>
+</body>
+</html>

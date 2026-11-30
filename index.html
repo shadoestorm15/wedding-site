@@ -10,9 +10,9 @@
 <meta property="og:title" content="Save the Date: Wesley &amp; Crislen">
 <meta property="og:description" content="February 22, 2027 · Sandy Beach, Oahu, Hawaii">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://wesley-crislen-two.vercel.app/">
+<meta property="og:url" content="https://wesley-crislen.vercel.app/">
 <!-- After publishing, replace YOUR-SITE.vercel.app with your real web address -->
-<meta property="og:image" content="https://wesley-crislen-two.vercel.app/photos/og.jpg">
+<meta property="og:image" content="https://wesley-crislen.vercel.app/photos/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -337,7 +337,11 @@ footer p{margin-top:8px;color:var(--ink-soft)}
   function go(dir){
     var slide=track.querySelector('.slide');
     var step=slide.getBoundingClientRect().width+18;
-    track.scrollBy({left:dir*step,behavior:calm?'auto':'smooth'});
+    var max=track.scrollWidth-track.clientWidth;
+    var b=calm?'auto':'smooth';
+    if(dir>0 && track.scrollLeft>=max-4){ track.scrollTo({left:0,behavior:b}); return; }
+    if(dir<0 && track.scrollLeft<=4){ track.scrollTo({left:max,behavior:b}); return; }
+    track.scrollBy({left:dir*step,behavior:b});
   }
   document.getElementById('prev').addEventListener('click',function(){ go(-1); });
   document.getElementById('next').addEventListener('click',function(){ go(1); });
